@@ -18,34 +18,24 @@ import java.util.Objects;
 
 /**
  * @program: kernel-parent
- * @description: 服务提供者专用
+ * @description: 服务消费者者专用
  * @author: YuKai Fan
  * @create: 2024/12/10 10:25
  **/
-@Activate(group = {CommonConstants.PROVIDER}, order = Integer.MIN_VALUE)
-public class DubboContextFilter implements Filter {
+@Activate(group = {CommonConstants.CONSUMER}, order = Integer.MIN_VALUE)
+public class DubboConsumerContextFilter implements Filter {
 
     @Override
     public Result invoke(Invoker<?> invoker, Invocation invocation) throws RpcException {
-        RpcContextAttachment attachment = RpcContext.getServerAttachment();
+        RpcContextAttachment attachment = RpcContext.getClientAttachment();
         Map<String, Object> attachments = attachment.getObjectAttachments();
-        if (CollectionUtils.isEmpty(attachments)) {
-            return invoker.invoke(invocation);
-        }
         KernelContext kernelContext = KernelContext.current();
-        ConstantKey[] constantKeys = ConstantKey.values();
-        for (ConstantKey constantKey : constantKeys) {
-            Object value = attachments.get(constantKey.getKey());
-            if (Objects.isNull(value)) {
-                continue;
+        Map<ConstantKey, Object> localAttachments = kernelContext.getObjectAttachments();
+        if (!CollectionUtils.isEmpty(localAttachments)) {
+            for (Map.Entry<ConstantKey, Object> entry : localAttachments.entrySet()) {
+                attachments.put(entry.getKey().getKey(), entry.getValue());
             }
-            kernelContext.setAttachment(constantKey, value);
         }
-        /*
-        这里不需要手动清除RpcContext, Dubbo3提供了内置的过滤器清除RpcContext,参考
-        org.apache.dubbo.rpc.filter.ContextFilter
-         */
-        // RpcContext.removeServerAttachment();
         return invoker.invoke(invocation);
     }
 }

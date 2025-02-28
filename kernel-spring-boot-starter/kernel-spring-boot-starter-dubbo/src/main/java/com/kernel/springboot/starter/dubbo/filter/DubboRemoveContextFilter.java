@@ -1,6 +1,5 @@
 package com.kernel.springboot.starter.dubbo.filter;
 
-import com.ahcloud.kernel.core.utls.RpcContextUtils;
 import com.kernel.core.common.KernelContext;
 import org.apache.dubbo.common.constants.CommonConstants;
 import org.apache.dubbo.common.extension.Activate;
@@ -28,7 +27,6 @@ public class DubboRemoveContextFilter implements Filter, BaseFilter.Listener {
             KernelContext.remove();
         }
     }
-
 
     @Override
     public void onResponse(Result appResponse, Invoker<?> invoker, Invocation invocation) {

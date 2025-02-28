@@ -1,0 +1,3 @@
+providerContext=com.kernel.springboot.starter.dubbo.filter.DubboProviderContextFilter
+consumerContext=com.kernel.springboot.starter.dubbo.filter.DubboConsumerContextFilter
+removeContext=com.kernel.springboot.starter.dubbo.filter.DubboRemoveContextFilter
