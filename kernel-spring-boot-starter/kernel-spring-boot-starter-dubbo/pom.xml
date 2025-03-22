@@ -15,6 +15,9 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <dubbo.metrics.version>3.2.3</dubbo.metrics.version>
+        <skywalking.apm.micrometer.version>9.3.0</skywalking.apm.micrometer.version>
     </properties>
 
     <dependencies>
@@ -27,6 +30,16 @@
             <groupId>org.apache.dubbo</groupId>
             <artifactId>dubbo-spring-boot-starter</artifactId>
         </dependency>
+<!--        <dependency>-->
+<!--            <groupId>org.apache.dubbo</groupId>-->
+<!--            <artifactId>dubbo-metrics-api</artifactId>-->
+<!--            <version>${dubbo.metrics.version}</version>-->
+<!--        </dependency>-->
+<!--        <dependency>-->
+<!--            <groupId>org.apache.skywalking</groupId>-->
+<!--            <artifactId>apm-toolkit-micrometer-1.10</artifactId>-->
+<!--            <version>${skywalking.apm.micrometer.version}</version>-->
+<!--        </dependency>-->
     </dependencies>
 
 </project>
